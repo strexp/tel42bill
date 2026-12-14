@@ -1,0 +1,36 @@
+/* Layout: naive-ui handles the components; only the responsive workbench split
+   and the Typst SVG canvas need custom rules. */
+@media (max-width: 900px) {
+  .workbench > .n-layout-scroll-container {
+    flex-direction: column;
+  }
+
+  .workbench .n-layout-sider {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+  }
+
+  .workbench .n-layout-sider-scroll-container {
+    min-width: 100% !important;
+  }
+}
+
+.typst-svg-container {
+  max-height: calc(100vh - 190px);
+  min-height: 240px;
+  overflow-y: auto;
+  background: #e9edf4;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.typst-svg-container svg {
+  display: block;
+  width: 100%;
+  max-width: 794px;
+  height: auto;
+  margin: 0 auto 16px;
+  background: #fff;
+  box-shadow: 0 6px 24px rgba(30, 45, 80, 0.16);
+}

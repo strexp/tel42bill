@@ -1,0 +1,27 @@
+{
+  "name": "tel42bill",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@css-render/vue3-ssr": "^0.15.14",
+    "@myriaddreamin/typst-ts-renderer": "^0.7.0",
+    "@myriaddreamin/typst-ts-web-compiler": "^0.7.0",
+    "@myriaddreamin/typst.ts": "^0.7.0",
+    "@vicons/ionicons5": "^0.13.0",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
+    "jose": "^6.3.1",
+    "naive-ui": "^2.45.3",
+    "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.6.4",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
+  }
+}

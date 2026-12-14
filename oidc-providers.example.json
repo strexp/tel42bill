@@ -1,0 +1,11 @@
+[
+  {
+    "id": "custom-sso",
+    "label": "Custom OIDC",
+    "openidConfig": "https://auth.example.dn42/.well-known/openid-configuration",
+    "clientId": "client-id",
+    "clientSecret": "client-secret",
+    "scope": ["openid", "profile", "email", "dn42"],
+    "enabled": false
+  }
+]
