@@ -37,16 +37,16 @@
 #let due-date = custom-date-format(today + duration(days: 30), pattern: "yyyy/MM/dd")
 
 // --- CURRENCY SETTINGS ---
-#let currency-code = "DNC"
+#let currency-code = "FTK"
 
 // --- TIERED RATE STRUCTURE ---
 // Define rate tiers: (threshold seconds, rate per minute)
 // Use none for unlimited threshold
 #let rate-tiers = (
-  (name: "TIER I", threshold: 60, rate: 0.00000),
-  (name: "TIER II", threshold: 300, rate: 0.00001),
-  (name: "TIER III", threshold: 3000, rate: 0.00005),
-  (name: "TIER IV", threshold: none, rate: 0.0001),
+  (name: "TIER I", threshold: 60, rate: 0.00),
+  (name: "TIER II", threshold: 300, rate: 0.1),
+  (name: "TIER III", threshold: 3000, rate: 0.5),
+  (name: "TIER IV", threshold: none, rate: 1),
 )
 
 // Universal Service Tax / VAT
