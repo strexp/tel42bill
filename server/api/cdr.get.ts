@@ -1,7 +1,7 @@
 import { stringify } from 'csv-stringify/sync'
 import type { CdrApiResponse, SessionUser } from '~~/shared/types/billing'
 import { expandAuthorizedPrefixes, normalizePrefixList } from '~~/shared/utils/prefix'
-import { MAX_STATEMENT_ROWS } from '~~/shared/utils/billing'
+import { MAX_STATEMENT_ROWS, STATEMENT_COLUMNS } from '~~/shared/utils/billing'
 
 export default defineEventHandler(async (event): Promise<CdrApiResponse> => {
   const session = await requireUserSession(event)
@@ -52,7 +52,9 @@ export default defineEventHandler(async (event): Promise<CdrApiResponse> => {
     ? new Set(query.dispositions.split(',').map(s => s.trim().toUpperCase()))
     : null
 
-  const { rows, columns, meta } = await getCdrSnapshot()
+  const { rows, meta } = await getCdrSnapshot()
+
+  const outputColumns = [...STATEMENT_COLUMNS]
 
   const accessibleRows = rows.filter((row) => {
     const callerNum = extractClidNumber(row.CLID || '')
@@ -71,7 +73,7 @@ export default defineEventHandler(async (event): Promise<CdrApiResponse> => {
 
   if (effectivePrefixes.length === 0) {
     return {
-      csvText: stringify([], { header: true, columns }),
+      csvText: stringify([], { header: true, columns: outputColumns }),
       matchedRows: 0,
       totalMatchedRows: 0,
       totalAccessibleRows: accessibleRows.length,
@@ -113,7 +115,7 @@ export default defineEventHandler(async (event): Promise<CdrApiResponse> => {
     : filtered
 
   return {
-    csvText: stringify(statementRows, { header: true, columns }),
+    csvText: stringify(statementRows, { header: true, columns: outputColumns }),
     matchedRows: statementRows.length,
     totalMatchedRows,
     totalAccessibleRows: accessibleRows.length,
